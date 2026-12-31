@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.local.rider.ue.iwyu</id>
+    <name>UE5(IWYU)</name>
+    <vendor>Local</vendor>
+    <description><![CDATA[
+        在 Rider 后台调用 UnrealBuildTool (GenerateClangDatabase) 生成 compile_commands.json，支持自动识别 UE 工程路径、取消任务和设置页自定义过滤规则。
+    ]]></description>
+
+    <depends>com.intellij.modules.rider</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="UECompileCommands" displayType="BALLOON"/>
+        <projectService serviceImplementation="com.local.rider.ueiwyu.CompileCommandsSettings"/>
+        <projectConfigurable
+            parentId="tools"
+            instance="com.local.rider.ueiwyu.CompileCommandsConfigurable"
+            id="com.local.rider.ueiwyu.settings"
+            displayName="UE5(IWYU)"/>
+        <toolWindow
+            id="UE5(IWYU)"
+            anchor="bottom"
+            factoryClass="com.local.rider.ueiwyu.IwyuToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <group id="UE.IwyuToolsGroup"
+               text="IWYU(UE5)"
+               description="UE5 IWYU 工具"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <action id="UE.RunClangTidy"
+                    class="com.local.rider.ueiwyu.RunClangTidyAction"
+                    text="检查当前文件"
+                    description="使用 compile_commands.json 对当前文件或目录运行 clang-tidy">
+                <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            </action>
+            <action id="UE.GenerateCompileCommands"
+                    class="com.local.rider.ueiwyu.GenerateCompileCommandsAction"
+                    text="生成 compile_commands.json"
+                    description="在后台调用 UBT 生成 compile_commands.json"/>
+        </group>
+    </actions>
+</idea-plugin>
